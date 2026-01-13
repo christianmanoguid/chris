@@ -1,0 +1,17 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+    <a href="{% url 'disaster_create' %}">+ New Disaster Type</a>
+
+    <div class="nav-right">
+    </div>
+
+    {% for disaster in disasters %}
+        <div class="post-entry">
+            <h2><a href="{% url 'disaster_detail' disaster.pk %}">
+                {{ disaster.disaster_name }}</a></h2>
+        </div>
+    {% empty %}
+        <p>No disasters available.</p>
+    {% endfor %}
+{% endblock content %}

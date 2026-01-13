@@ -1,0 +1,12 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+    <div class="disaster-entry">
+        <h2><a href="{% url 'disaster_detail' disaster.pk %}">{{ disaster.title }}</a></h2>
+        <p><a href="#">{{ disaster.disaster_name }}</a></p>
+        <p>{{ disaster.description }}</p>
+    </div>
+
+    <a href="{% url 'disaster_update' disaster.pk %}">+ Edit Disaster</a>
+    <a href="{% url 'disaster_delete' disaster.pk %}">- Delete Disaster</a>
+{% endblock content %}
